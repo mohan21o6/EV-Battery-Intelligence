@@ -1,0 +1,58 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Node.js / React / Vite
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+build/
+.vite/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+*.tmp
+*.bak
+~$*
+
+# Regenerable Cleaned CSVs & SQLite Database (regenerate via preprocessing/)
+datasets/cleaned_*.csv
+database/*.db
+database/*.sqlite*
+
+# Regenerable Tableau CSV Exports (keep battery_data.csv for EV_BATTERY_Final_Story123.twb)
+tableau_data/*.csv
+!tableau_data/battery_data.csv
+
+# Intermediate / Backup Tableau Drafts (keep EV_BATTERY_Final_Story123.twb)
+tableau_data/ev_battery.twb
+tableau_data/ev_battery_backup.twb
+tableau_data/ev_battery_3_dashboards.twb
+tableau_data/EV_BATTERY_Final_Story.twb
+tableau_data/EV_BATTERY_Final_Story12.twb
+tableau_data/*.twbr
+tableau_data/~*
+
+# Editor & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
