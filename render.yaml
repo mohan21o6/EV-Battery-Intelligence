@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ev-battery-intelligence-api
+    runtime: python
+    plan: free
+    buildCommand: >-
+      pip install -r backend/requirements.txt &&
+      python preprocessing/clean_battery.py &&
+      python preprocessing/clean_range.py &&
+      python preprocessing/clean_ev_specs.py &&
+      python preprocessing/clean_charging.py &&
+      python preprocessing/load_database.py &&
+      python preprocessing/verify_database.py
+    startCommand: >-
+      gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: EV_CORS_ORIGINS
+        sync: false
+      - key: EV_API_DEBUG
+        value: "false"

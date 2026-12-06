@@ -8,16 +8,34 @@ PROJECT_ROOT = BACKEND_DIR.parent
 DEFAULT_DB_PATH = PROJECT_ROOT / "database" / "ev_analysis.db"
 
 
+def _parse_cors_origins() -> list[str]:
+    """Parse and normalize allowed CORS origins for local dev and production Vercel hosting."""
+    default_origins = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:3000,http://127.0.0.1:3000"
+    )
+    raw = os.environ.get("EV_CORS_ORIGINS") or os.environ.get("CORS_ORIGINS") or default_origins
+    origins = [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
+
+    frontend_url = os.environ.get("FRONTEND_URL", "").strip().rstrip("/")
+    if frontend_url and frontend_url not in origins:
+        origins.append(frontend_url)
+    return origins
+
+
 class Config:
     """Base configuration loaded from environment with safe defaults."""
 
-    DB_PATH: Path = Path(os.environ.get("EV_DB_PATH", str(DEFAULT_DB_PATH))).resolve()
-    CORS_ORIGINS = os.environ.get(
-        "EV_CORS_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000",
-    ).split(",")
-    HOST: str = os.environ.get("EV_API_HOST", "127.0.0.1")
-    PORT: int = int(os.environ.get("EV_API_PORT", "5000"))
+    DB_PATH: Path = Path(
+        os.environ.get("EV_DB_PATH", str(DEFAULT_DB_PATH))
+    ).resolve()
+
+    CORS_ORIGINS: list[str] = _parse_cors_origins()
+
+    # Production hosting configuration
+    HOST: str = "0.0.0.0"
+    PORT: int = int(os.environ.get("PORT", "5000"))
+
     DEBUG: bool = os.environ.get("EV_API_DEBUG", "false").lower() == "true"
 
     ALLOWED_TABLES = frozenset(
